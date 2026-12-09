@@ -227,31 +227,21 @@ footer .mark .sub,.foot-legal{color:#D2E0F1}
 
 
 /* Compact career credibility for the practice hub */
-.hub-credibility{padding:30px 0 32px;background:var(--paper);border-top:1px solid var(--paper-2)}
-.hub-credibility-head{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:22px}
-.hub-credibility .eyebrow{font-size:12px;font-weight:600;color:var(--slate);line-height:1.5}
-.hub-logo-toggle{flex:none;background:transparent;border:0;color:var(--ink-2);font:500 13px var(--sans);padding:6px 0 6px 10px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
-.hub-logo-toggle:hover{color:var(--ink-3)}
+.hub-credibility{padding:22px 0;background:var(--paper);border-top:1px solid var(--paper-2)}
 .hub-marquee{overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
 .hub-logo-track{display:flex;width:max-content;animation:hub-logo-scroll 40s linear infinite}
 .hub-logo-set{display:flex;align-items:center;gap:44px;padding-right:44px;flex-shrink:0}
 .hub-logo-set img{display:block;height:28px;width:auto;opacity:.65;flex:none}
 .hub-logo-set img.big{height:38px}
-.hub-marquee:hover .hub-logo-track,.hub-marquee.is-paused .hub-logo-track{animation-play-state:paused}
+.hub-marquee:hover .hub-logo-track{animation-play-state:paused}
 @keyframes hub-logo-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.hub-credibility-line{margin-top:24px;font-size:15px;line-height:1.65;color:var(--ink-2);text-align:center;text-wrap:balance}
 @media(max-width:600px){
-  .hub-credibility{padding:24px 0 28px}
-  .hub-credibility-head{align-items:flex-start;gap:12px;margin-bottom:18px}
-  .hub-credibility .eyebrow{font-size:11px;letter-spacing:.12em;max-width:32ch}
-  .hub-logo-toggle{font-size:12px;padding-top:0}
+  .hub-credibility{padding:18px 0}
   .hub-logo-set{gap:32px;padding-right:32px}
   .hub-logo-set img{height:24px}
   .hub-logo-set img.big{height:32px}
-  .hub-credibility-line{font-size:14px;margin-top:20px}
 }
 @media(prefers-reduced-motion:reduce){
-  .hub-logo-toggle{display:none}
   .hub-marquee{-webkit-mask-image:none;mask-image:none}
   .hub-logo-track{animation:none;width:auto}
   .hub-logo-set{flex-wrap:wrap;justify-content:center;gap:22px 30px;padding-right:0;flex-shrink:1;width:100%}
@@ -301,12 +291,8 @@ footer .mark .sub,.foot-legal{color:#D2E0F1}
 
 
 <!-- CAREER CREDIBILITY -->
-<section class="hub-credibility" aria-labelledby="hub-credibility-title">
+<section class="hub-credibility" aria-label="Organizations I’ve worked with throughout my career">
   <div class="wrap">
-    <div class="hub-credibility-head">
-      <h2 class="eyebrow" id="hub-credibility-title">Organizations I’ve worked with throughout my career</h2>
-      <button class="hub-logo-toggle" type="button" aria-controls="hub-career-logos" aria-pressed="false">Pause logos</button>
-    </div>
     <div class="hub-marquee" id="hub-career-logos">
       <div class="hub-logo-track">
         <div class="hub-logo-set">
@@ -347,7 +333,6 @@ footer .mark .sub,.foot-legal{color:#D2E0F1}
         </div>
       </div>
     </div>
-    <p class="hub-credibility-line">Experience across hundreds of organizations, including 10 of the Fortune 100.</p>
   </div>
 </section>
 
@@ -359,15 +344,5 @@ footer .mark .sub,.foot-legal{color:#D2E0F1}
     </div>
   </div>
 </footer>
-<script>
-const hubLogoToggle = document.querySelector('.hub-logo-toggle');
-const hubLogoMarquee = document.getElementById('hub-career-logos');
-hubLogoToggle.addEventListener('click', () => {
-  const paused = hubLogoToggle.getAttribute('aria-pressed') !== 'true';
-  hubLogoToggle.setAttribute('aria-pressed', String(paused));
-  hubLogoToggle.textContent = paused ? 'Play logos' : 'Pause logos';
-  hubLogoMarquee.classList.toggle('is-paused', paused);
-});
-</script>
 </body>
 </html>
